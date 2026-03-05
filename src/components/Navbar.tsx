@@ -21,39 +21,50 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-brand-bg/80 backdrop-blur-md py-4 border-b border-white/10" : "bg-transparent py-6"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-white/10 ${
+        scrolled 
+          ? "bg-brand-bg/80 backdrop-blur-xl py-4 shadow-[0_8px_32px_rgba(0,0,0,0.4)]" 
+          : "bg-brand-bg/20 backdrop-blur-md py-6"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="text-2xl font-display font-bold tracking-tighter flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center">
-            <span className="text-white text-lg">B</span>
-          </div>
-          BRANDORA
+        <a href="#" className="flex items-center gap-4 group">
+          <img 
+            src="https://i.ibb.co/Q771HM33/logo.png" 
+            alt="Brandora Logo" 
+            className="h-16 w-auto object-contain transition-transform group-hover:scale-105"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              e.currentTarget.src = "https://picsum.photos/seed/brandora-new/200/200";
+            }}
+          />
+          <span className="text-3xl font-display font-bold tracking-tighter text-white group-hover:text-brand-accent transition-colors">
+            BRANDORA
+          </span>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-2">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-white/70 hover:text-brand-accent transition-colors"
+              className="px-5 py-2 rounded-full text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 transition-all duration-300"
             >
               {link.name}
             </a>
           ))}
+          <div className="w-px h-4 bg-white/10 mx-3" />
           <a
             href="#contact"
-            className="px-5 py-2.5 rounded-full bg-white text-brand-bg text-sm font-semibold hover:bg-brand-accent hover:text-white transition-all duration-300"
+            className="px-8 py-3 rounded-full bg-white text-brand-bg text-sm font-bold hover:bg-brand-accent hover:text-white transition-all duration-300 shadow-lg hover:shadow-brand-accent/20"
           >
             Book a Call
           </a>
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-white" onClick={() => setIsOpen(!isOpen)}>
+        <button className="md:hidden text-white p-2 hover:bg-white/10 rounded-full transition-colors" onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -61,16 +72,16 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute top-full left-0 right-0 bg-brand-bg border-b border-white/10 p-6 md:hidden flex flex-col gap-4"
+          className="absolute top-full left-0 right-0 bg-brand-bg/95 backdrop-blur-2xl border-b border-white/10 p-6 md:hidden flex flex-col gap-4 shadow-2xl"
         >
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="text-lg font-medium text-white/70 hover:text-brand-accent"
+              className="px-4 py-3 rounded-2xl text-lg font-medium text-white/70 hover:text-white hover:bg-white/5 transition-all"
             >
               {link.name}
             </a>
@@ -78,7 +89,7 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={() => setIsOpen(false)}
-            className="w-full text-center px-5 py-3 rounded-xl bg-gradient-brand text-white font-semibold"
+            className="w-full text-center px-5 py-4 rounded-2xl bg-gradient-brand text-white font-bold shadow-xl"
           >
             Book a Call
           </a>

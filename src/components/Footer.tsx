@@ -13,11 +13,19 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
           {/* Brand Info */}
           <div className="col-span-1 lg:col-span-1">
-            <a href="#" className="text-2xl font-display font-bold tracking-tighter flex items-center gap-2 mb-8">
-              <div className="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center">
-                <span className="text-white text-lg">B</span>
-              </div>
-              BRANDORA
+            <a href="#" className="flex items-center gap-4 mb-8 group">
+              <img 
+                src="https://i.ibb.co/Q771HM33/logo.png" 
+                alt="Brandora Logo" 
+                className="h-16 w-auto object-contain transition-transform group-hover:scale-110"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.src = "https://picsum.photos/seed/brandora-new/200/200";
+                }}
+              />
+              <span className="text-3xl font-display font-bold tracking-tighter text-white group-hover:text-brand-accent transition-colors">
+                BRANDORA
+              </span>
             </a>
             <p className="text-white/40 mb-8 leading-relaxed max-w-xs">
               Built for ambitious brands. We combine strategy, creativity, and performance marketing to help businesses scale revenue.

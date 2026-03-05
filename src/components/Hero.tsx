@@ -3,7 +3,7 @@ import { ArrowRight, Play } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center pt-32 md:pt-40 overflow-hidden">
       {/* Animated Background Blobs */}
       <div className="absolute top-1/4 -left-20 w-[40vw] h-[40vw] bg-brand-accent/20 rounded-full blur-[120px] animate-pulse" />
       <div className="absolute bottom-1/4 -right-20 w-[35vw] h-[35vw] bg-brand-accent-secondary/20 rounded-full blur-[120px] animate-pulse delay-700" />

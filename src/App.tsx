@@ -13,8 +13,6 @@ import { motion } from "motion/react";
 export default function App() {
   return (
     <div className="relative min-h-screen bg-brand-bg text-white selection:bg-brand-accent/30 selection:text-white">
-      {/* Global Background Noise/Texture */}
-      <div className="fixed inset-0 pointer-events-none opacity-[0.03] z-50 bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')]" />
       
       <Navbar />
       
